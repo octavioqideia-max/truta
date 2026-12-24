@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PROJECT: TRUTA</title>
+<meta name="claude:search" content="Jogo romântico de Natal para celular. A pessoa resolve senhas e charadas, abre uma carta, ganha cartas colecionáveis e chega a uma tela de vitória. Visual futurista holográfico com bonecos estilo art toy.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101426;--deep:#292344;--pu:#B77CFF;--pk:#F28DCB;--bl:#76D9EF;--go:#F4D58B;--tx:#f3eefe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:430px;margin:auto;padding:28px 20px 100px;text-align:center;position:relative;z-index:1}
+input{-webkit-user-select:text;user-select:text}.kb{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}.kb button{width:8.8%;margin:0;padding:10px 0;border-radius:6px;background:#3b3466;color:#fff}.kb button.w{width:30%}
+h1,h2{font-family:Orbitron,sans-serif;margin:8px 0;text-wrap:balance}
+h1{font-size:2rem;text-shadow:2px 0 var(--pk),-2px 0 var(--bl)}
+.sub{color:var(--bl);font-family:Orbitron,sans-serif;font-size:.8rem}
+.box{background:linear-gradient(160deg,#292344ee,#1a1c36cc);border:1px solid #b77cff66;border-radius:4px 22px;padding:18px;margin:16px 0;box-shadow:0 0 30px #b77cff22}
+input,button{width:100%;font:600 1rem Inter,sans-serif;border-radius:12px;padding:14px;margin-top:10px}
+input{background:#0b0f20;border:1px solid var(--bl);color:var(--tx);text-align:center}
+button{border:0;cursor:pointer;color:var(--bg);background:linear-gradient(100deg,var(--bl),var(--pu),var(--pk))}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+button.g{background:none;color:var(--tx);border:1px solid #b77cff77}
+button.f{text-align:left;display:flex;justify-content:space-between;background:var(--deep);color:var(--tx);border-left:4px solid var(--c)}
+.err{color:var(--pk);min-height:1.5em;margin:8px 0 0}.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.toys{display:flex;justify-content:center;align-items:flex-end}.toys svg{width:42%;max-width:170px;animation:bob 4s ease-in-out infinite}
+.toys svg+svg{animation-delay:-2s}@keyframes bob{50%{transform:translateY(-7px)}}
+.env{height:190px;position:relative;margin:30px 0;cursor:pointer;background:var(--pk);border-radius:8px}
+.env:before{content:"";position:absolute;inset:0 0 45% 0;background:#ffb3de;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.8s}
+.env.open:before{transform:rotateX(180deg)}
+.env b{position:absolute;left:50%;top:48%;translate:-50%;font-size:2.4rem;color:var(--deep)}
+.paper{background:#fbf3ee;color:#33243d;font:500 1.25rem/1.5 'Cormorant Garamond',serif;text-align:left;border-radius:6px;padding:26px 22px;white-space:pre-line;animation:up .8s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.card{width:100%;border-radius:18px;display:block;margin:14px 0;animation:flip .9s;box-shadow:0 0 35px #f28dcb66}
+@keyframes flip{from{transform:perspective(700px) rotateY(90deg)}}
+.kiss{position:relative;margin-top:110px}.toys.kiss svg{transform-origin:50% 100%;animation:kl 1.4s .2s ease-in-out forwards}.toys.kiss svg+svg{animation-name:kr;animation-delay:.2s}@keyframes kl{to{transform:translateX(9%) rotate(8deg)}}@keyframes kr{to{transform:translateX(-9%) rotate(-8deg)}}.kiss span{position:absolute;left:50%;top:-70px;translate:-50%;font-size:5rem;color:var(--pk);text-shadow:0 0 24px var(--pk);opacity:0;animation:pop 2.6s 1.4s forwards}@keyframes pop{15%{opacity:1;transform:scale(1.4)}30%{transform:scale(1)}50%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:translateY(-20px)}}
+#nav{position:fixed;z-index:5;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:430px;margin:auto;display:flex;gap:4px;padding:6px;background:#292344f2;border:1px solid var(--pu);border-radius:18px}#nav[hidden]{display:none}#nav button{margin:0;padding:10px 0;font-size:.72rem;background:none;color:var(--tx)}a.btn{display:block;text-decoration:none;border-radius:12px;padding:14px;margin-top:10px;background:#1db954;color:#06140b;font-weight:600}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;bottom:-30px;font-style:normal;color:var(--pk);animation:fly 5s linear forwards}
+@keyframes fly{to{transform:translateY(-110vh) rotate(200deg)}}
+.log{font-family:monospace;color:var(--bl);text-align:left;min-height:11em;white-space:pre-line}
+progress{width:100%;height:8px;accent-color:var(--pk)}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}#fx{display:none}}
+</style></head><body>
+<main id="app"></main><div id="fx"></div><nav id="nav" aria-label="Páginas" hidden></nav>
+<script>
+// ===== TEXTOS EDITÁVEIS =====
+const T={
+musica:"https://open.spotify.com/search/SOTAM%20Foi%20Assim",
+carta:"Meu amor,\n\nAqui está a única parte de tudo isso que não foi construída por inteligência artificial ou qualquer outra tecnologia. Aqui estão os meus sentimentos, de coração, escritos do meu jeito, para você. Imagine que está lendo a minha mais bonita letra cursiva, porque é assim que eu gostaria de entregar essas palavras.\n\nPrimeiro, quero começar dizendo o quanto sou grato por ter você na minha vida. Você é muito mais do que eu poderia imaginar ou um dia pedir. Eu te amo todos os dias, e quero continuar te amando até os meus últimos dias.\n\nO meu amor por você vem da alma e tem um significado muito maior do que eu consigo explicar em palavras. E agora, neste Natal, eu também celebro o nosso amor. Por mais que existam tradições com as quais eu nem sempre me identifique, você me ensina a celebrar. E eu celebro, porque, quando se trata de nós, cada motivo para comemorar se torna especial.\n\nVocê é o meu maior presente. É um presente estar vivendo mais um Natal ao seu lado, mas, principalmente, o nosso primeiro Natal oficialmente juntos. E isso tem um significado enorme para mim.\n\nEu ainda me lembro da sua cartinha. Lembro até hoje, e que bom! Que bom que ela está se concretizando. Que bom que aquilo que um dia foi escrito como um desejo está se tornando a nossa realidade. É bonito perceber que algumas coisas que pareciam tão distantes acabam encontrando seu caminho até nós.\n\nSe existe algo que quero continuar fazendo, é construir essa história com você. Criar nossas próprias tradições, colecionar momentos, realizar nossos sonhos e encontrar, em cada novo dia, mais motivos para agradecer por ter escolhido e encontrado você.\n\nFeliz Natal, meu amor. Que este seja apenas o primeiro de tantos outros que ainda vamos celebrar juntos.\n\nEu te amo, de alma, de coração e por toda a vida.",
+natal:["O pedido ao Papai Noel","Querido Papai Noel,\n\nEste ano resolvi fazer um pedido um pouquinho diferente. Sei que talvez esteja exigindo demais do senhor, mas acredito que, depois de tantos anos, já mereço um presente especial.\n\nGostaria de pedir uma namorada parceira, leal, companheira, que feche comigo em todas as fases da vida. Daquelas que sejam meu porto seguro, minha melhor amiga e minha maior cúmplice.\n\nSe possível, que tenha aquela carinha de brava, postura de mulherão, seja gostosa, muito linda mesmo, da cabeça aos pés. Não precisa economizar na beleza, pode caprichar!\n\nTambém gostaria que viesse com personalidade forte, um pouquinho de teimosia e alguns defeitinhos de fábrica, como sono em horários completamente aleatórios e um regulamento próprio para escolher filmes com o namorado. Mas tudo bem, Papai Noel, sou um homem compreensivo e estou disposto a superar esses pequenos desafios. KKKKK.\n\nAgora, falando sério, acima de qualquer beleza, aparência ou característica, meu maior pedido é que ela me ame de verdade. Que tenha vontade de construir uma vida comigo, que cuide de nós, que escolha ficar, que seja leal e que me ame com a mesma intensidade, entrega e verdade com que eu amo ela.\n\nE sabe de uma coisa, Papai Noel? Acho que o senhor já atendeu ao meu pedido.\n\nPorque, olhando para o meu lado, percebo que não preciso esperar a próxima entrega de Natal. Meu presente já chegou, e eu só tenho a agradecer por ele.\n\nCom carinho,\nUm namorado completamente apaixonado (e muito bem servido de presente). ❤️"],
+g1:{q:"Chego quente, passo mecha por mecha e onde toco não sobra onda. Quem sou eu?",nome:"Chapinha",msg:"Lisa ou ondulada, você continua sendo a minha visão favorita."},
+g2:{q:"Sem mim você já é incrível. Comigo, fica alguns centímetros mais perto do meu beijo. Quem sou eu?",nome:"Salto",msg:"Para você pisar no mundo do jeito que merece: lá no alto."}
+};
+// ===== BONECOS =====
+function toy(her){
+const id=her?"a":"b",u=n=>`url(#${n}${id})`;
+const P_=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`,L=(d,c,w,x="")=>P_(d,"none",`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}`),E=(x,y,a,b,f,e="")=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const G=(n,c,r="r=\".75\" cx=\".38\" cy=\".32\"")=>`<radialGradient id="${n}${id}" ${r}>${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join("")}</radialGradient>`;
+const ink="#34505a",hairC=her?["#a8714d","#5c3422","#2c170f"]:["#4a4450","#1c1921","#08070a"];
+let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300" role="img" aria-label="Boneco ${her?"dela":"dele"}"><defs>${G("s",her?["#fff0e4","#fbd3bd","#dd9c82"]:["#fbdcc0","#e9b58f","#bd805c"])}${G("h",hairC)}${G("c",her?["#f27be0","#b932a9","#6f1769"]:["#4a4a5a","#22222c","#0c0c12"])}${G("i",["#a8703f","#55301a","#190c06"],'cx=".5" cy=".7" r=".7"')}</defs>`;
+s+=E(100,286,68,11,"#292344",'stroke="#b77cff" stroke-width="2"')+E(100,283,56,7,"#000",'opacity=".35"');
+if(her)s+=P_("M36 88C26 4 174 4 164 88c2 26 24 40 14 68-6 18 14 30-2 54-10 16-30 16-40 2l-6-30H70l-6 30c-10 14-30 14-40-2-16-24 4-36-2-54-10-28 12-42 14-68Z",u("h"))+L("M34 120c-12 30 14 42-2 78M46 140c-8 26 10 36 2 66M166 120c12 30-14 42 2 78M154 140c8 26-10 36-2 66","#c4906a",2,'opacity=".7"');
+// pernas e sapatos
+if(her){s+=L("M85 226l-1 47M115 226l1 47",u("s"),20)+L("M80 250c8-10 12 2 6 6s2 10 8 8M82 246l8-3M118 258q-8 6 0 12",ink,2.2);
+for(const x of [82,118])s+=P_(`M${x-15} 278q0-12 13-11h6q14 0 13 13Z`,"#fff")+L(`M${x-15} 280h32`,"#c9c9d8",5)+L(`M${x-5} 270l10 4m0-4-10 4`,"#9a9ab0",1.4)}
+else{s+=P_("M69 210h62l8 68h-35l-4-42-4 42H61Z",u("c"))+L("M82 222l-6 54M118 222l6 54","#55556a",1.4)+L("M100 214v20","#000",2);
+for(const x of [78,122])s+=P_(`M${x-18} 281q0-12 16-12h5q17 0 15 12Z`,"#b58455")+L(`M${x-18} 283h36`,"#6f4a2c",4)+L(`M${x-6} 273h12`,"#f1dfc8",1.6)}
+// braços, mãos e tatuagens
+for(const m of [0,1]){s+=`<g ${m?'transform="matrix(-1 0 0 1 200 0)"':""}>`+L("M73 166q-18 20-16 48",u("s"),18)+E(57,220,9,10,u("s"))+L("M52 224l-1 6M57 226v6M62 224l1 6",her?"#e9b49c":"#c98f6b",4)+(her?L("M51 230v1M57 232v1M63 230v1","#6e0f2c",3.4):"");
+s+=m?L("M64 176c-10 2-10 12-2 12s4 12-6 10M54 202l9 4-9 5 9 4M66 172l-7 10",ink,2)+E(60,196,4,3,ink)+L("M52 192l-3 4m17-8 3 5",ink,1.4):E(60,195,6,6,"none",`stroke="${ink}" stroke-width="1.8"`)+L("M60 195v-3m0 3h3M62 174c-8 0-10 8-3 9s9-6 3-9M53 206c6-4 12 2 8 8M67 180l-3 8",ink,1.8);s+="</g>"}
+s+=`<rect x="135" y="208" width="17" height="11" rx="3" fill="${her?"#fff":"#16161c"}" stroke="#aab" stroke-width="1.5"/>`;
+// tronco
+if(her)s+=P_("M77 160q23 14 46 0l7 30-6 16 15 36q-39 13-78 0l15-36-6-16Z",u("c"))+L("M80 202q18 5 32-2M76 214q20 6 36-3M72 226q22 7 40-2M112 188v50","#f7a0ea",1.6,'opacity=".8"')+L("M112 238l-7 16m7-16 8 15","#e05fd0",2.4);
+else s+=P_("M76 158q24-9 48 0 18 5 24 26l-17 9-3-9q1 16 3 32-31 9-62 0 2-16 3-32l-3 9-17-9q6-21 24-26Z","#f1eee4",'stroke="#cfcabb" stroke-width="1.2"')+L("M85 157q15 11 30 0","#d5d0c0",4)+L("M78 196q4 10 1 16M122 196q-4 10-1 16M88 208q12 4 24 0","#d5d0c0",1.6);
+// cabeça
+s+=E(100,156,17,9,"#000",'opacity=".18"')+E(36,101,10,13,u("s"))+E(164,101,10,13,u("s"))+P_("M100 26c42 0 63 28 63 66 0 20-4 36-16 47-12 12-30 19-47 19s-35-7-47-19c-12-11-16-27-16-47 0-38 21-66 63-66Z",u("s"));
+for(const x of [73,127]){const o=x<100?-1:1;s+=E(x,102,14,her?14:11,"#fff")+E(x,103,10,her?12:10,u("i"))+E(x,104,4.5,5.5,"#0d0604")+E(x+4,98,3.6,3.6,"#fff")+E(x-4,109,1.6,1.6,"#fff")+L(`M${x-15} 98q15-${her?17:11} 30 0`,"#1c0f0c",her?4:2.6)+E(x+o*9,124,11,6,"#ff6f8d",'opacity=".32"');
+if(her)s+=L(`M${x+o*14} 97l${o*8}-7`,"#1c0f0c",3)}
+s+=L(her?"M55 84q12-15 34-6M111 78q22-9 34 6":"M56 82q14-9 33-3M111 79q19-6 33 3",her?"#43241a":"#17121a",her?6:7)+L("M97 120q3 4 7 0","#b87358",2.4)+E(96,113,3,6,"#fff",'opacity=".3"');
+if(her){s+=P_("M86 137q7-8 14-3 7-5 14 3-14 17-28 0Z","#c8405f")+L("M87 137q13 4 26 0","#8e2340",1.5)+E(95,142,4,2,"#fff",'opacity=".45"')+E(108,121,4,4,"none",'stroke="#f4f4ff" stroke-width="1.8"')+E(148,115,2.8,2.8,"#fff",'stroke="#99a"');
+s+=P_("M37 112C18 36 58 14 101 17c50-2 85 30 61 100-2-36-18-52-40-70-12 28-48 42-76 38q-9 12-9 27Z",u("h"))+L("M112 30C96 56 74 70 46 74M120 34c16 18 34 26 36 54M70 30Q52 42 44 64","#c99068",2.4,'opacity=".75"')+L("M84 162l16 24 16-24","#eef0fa",1.4)+P_("M100 194c-13-8-7-18 0-11 7-7 13 3 0 11Z","none",'stroke="#fff" stroke-width="2.4"')+L("M36 115v18M164 115v18","#eef",2.5)}
+else{s+=L("M86 141q14 7 28 0","#a14d5e",4.5)+E(100,147,7,2,"#fff",'opacity=".3"')+L("M80 135q10-9 19-4M120 135q-10-9-19-4","#3d2b24",3,'stroke-dasharray="2 1"');
+s+=P_("M38 96C22 48 46 26 68 30 72 2 128-4 146 22c24 8 28 40 16 74l-7-30c-10-14-28-22-46-14l-9 8-10-10c-18-4-38 2-45 16Z",u("h"))+L("M58 46C70 14 120 8 144 30M66 52C82 24 122 20 150 46M84 50c18-22 40-22 62-2M52 54q4-12 16-18","#7d758c",1.8,'opacity=".8"');
+s+=`<g fill="#cdefff" fill-opacity=".1" stroke="#cfc6ae" stroke-width="2.4"><rect x="53" y="90" width="40" height="27" rx="7"/><rect x="107" y="90" width="40" height="27" rx="7"/></g>`+L("M93 98q7-6 14 0M53 97l-15-3M147 97l15-3","#cfc6ae",2.4)+L("M59 96l9-3M113 96l9-3","#fff",2,'opacity=".8"');
+for(const x of [35,165])s+=E(x,116,5,7,"none",'stroke="#eceef8" stroke-width="2.6"')}
+s+=L(her?"M60 46q14-17 38-20":"M60 38q10-10 22-11","#fff",5,'opacity=".25"');
+return s+"</svg>"}
+const duo=()=>`<div class="toys">${toy(1)}${toy(0)}</div>`;
+// ===== ESTADO =====
+let P={};try{P=JSON.parse(localStorage.getItem("truta"))||{}}catch(e){}
+const save=k=>{P[k]=1;try{localStorage.setItem("truta",JSON.stringify(P))}catch(e){}};
+const $=s=>document.querySelector(s),app=$("#app");
+const norm=s=>s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"");
+let ac,mute=false;
+function beep(){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
+function hearts(){for(let i=0;i<28;i++){const e=document.createElement("i");e.textContent=i%4?"♥":"✦";e.style.cssText=`left:${Math.random()*100}%;font-size:${12+Math.random()*22}px;animation-delay:${Math.random()*1.5}s`;$("#fx").append(e);setTimeout(()=>e.remove(),7000)}}
+function show(h,busy){app.innerHTML=h;app.style.animation="none";app.offsetWidth;app.style.animation="";scrollTo(0,0);nav(!busy&&P.in)}
+function nav(v){const n=$("#nav");n.hidden=!v;n.innerHTML="";if(!v)return;const g=P.g1&&P.g2;
+[["Início",()=>terminal(),1],["Painel",()=>dash(),1],["Carta",()=>letter(),1],["Natal",()=>wish(),P.carta],["Presentes",()=>gift(),P.natal],["Final",()=>final(),P.carta&&P.natal&&g]].forEach(([t,f,ok])=>{const b=document.createElement("button");b.textContent=ok?t:"🔒";b.setAttribute("aria-label",t);b.disabled=!ok;b.onclick=f;n.append(b)})}
+function on(id,f){$("#"+id).onclick=f}
+function ask(answer,ok){const f=()=>{if(norm($("#in").value)===answer){beep();hearts();ok()}else{const e=$("#err");e.textContent="Acesso negado. Releia a pista e tente de novo, amor.";const b=$("#in");b.classList.remove("shake");b.offsetWidth;b.classList.add("shake")}};on("go",f);$("#in").onkeydown=e=>e.key==="Enter"&&f()}
+const field=l=>`<input id="in" aria-label="${l}" placeholder="${l}" autocomplete="off" autocapitalize="off"><button id="go">Desbloquear</button><p class="err" id="err" aria-live="polite"></p>`;
+const back=`<button class="g" id="back">Voltar ao painel</button>`;
+// ===== TELAS =====
+function terminal(){show(`<h1>PROJECT: TRUTA</h1><p class="sub">THE LOVE PROTOCOL</p>${duo()}<div class="box"><h2 style="font-size:1.05rem">Uma conexão desconhecida foi detectada.</h2><p>Este sistema contém informações confidenciais sobre uma pessoa muito especial.</p><p style="color:var(--go)">A chave está gravada na sua aliança.</p>${field("Senha de acesso")}</div>`);ask("truta",kiss)}
+function kiss(){show(`<h2>Conexão reconhecida</h2><div class="toys kiss">${toy(1)}${toy(0)}<span>♥</span></div>`,1);setTimeout(()=>{hearts();beep()},1300);setTimeout(breach,4200)}
+function breach(){show(`<h1>DISPOSITIVO COMPROMETIDO.</h1><progress id="pr" max="6" value="0" aria-label="Invasão"></progress><div class="box log" id="log"></div><div id="end"></div>`,1);
+const L=["> conexão estabelecida","> contornando o firewall do coração","> lendo memórias do casal","> nível de saudade: crítico","> antivírus contra amor: não encontrado","> Motivo identificado: excesso de amor."];let i=0;
+const t=setInterval(()=>{if(!$("#log"))return clearInterval(t);$("#log").textContent+=L[i]+"\n";$("#pr").value=++i;if(i>5){clearInterval(t);hearts();save("in");nav(1);$("#end").innerHTML=`<button id="go">Abrir arquivos secretos</button>`;on("go",dash)}},700)}
+function dash(){const n=["carta","natal","g1","g2"].filter(k=>P[k]).length,gifts=P.g1&&P.g2;
+const f=(id,name,state,c,lock)=>`<button class="f" style="--c:var(--${c})" id="${id}" ${lock?"disabled":""}><span>${name}</span><span>${state}</span></button>`;
+show(`<h2>Arquivos secretos</h2><progress max="4" value="${n}"></progress><p>${n} de 4 conquistas</p>${f("a","Carta de agradecimento",P.carta?"✓":"Disponível","bl")}${f("b","Meu pedido ao Papai Noel",P.natal?"✓":P.carta?"Abrir":"🔒","pk",!P.carta)}${f("c","Presentes secretos",gifts?"✓":P.natal?"Abrir":"🔒","go",!P.natal)}${n==4?`<button id="win">Ver conquista final</button>`:""}<button class="g" id="snd">Efeitos sonoros: ${mute?"desligados":"ligados"}</button>`);
+on("a",letter);on("b",wish);on("c",gift);if(n==4)on("win",final);on("snd",()=>{mute=!mute;dash()})}
+function letter(){show(`<h2>Para você</h2><div class="env" id="env" role="button" tabindex="0" aria-label="Abrir envelope"><b>♥</b></div><p id="hint">Toque no envelope</p>${back}`);on("back",dash);
+const open=()=>{$("#env").onclick=null;$("#env").classList.add("open");beep();setTimeout(()=>{if(!$("#env"))return;$("#env").outerHTML=`<div class="paper">${T.carta}</div>`;$("#hint").remove();save("carta");nav(1)},900)};on("env",open);$("#env").onkeydown=e=>e.key==="Enter"&&open()}
+function wish(){if(P.natal)return reveal();show(`<h2>The Christmas Wish</h2><div class="box"><p>Existe um pedido que fiz ao Papai Noel. Mas, para descobrir qual foi, você precisa provar que conhece a nossa história.</p><p style="color:var(--go)">A resposta está na trilha sonora do nosso amor.</p>${field("Artista - música")}</div>${back}`);on("back",dash);ask("sotamfoiassim",()=>{save("natal");reveal()})}
+function reveal(){show(`<h2>Carta lendária desbloqueada</h2><div id="cards"></div><a class="btn" href="${T.musica}" target="_blank" rel="noopener">Abrir no Spotify: Foi Assim, SOTAM</a>${back}`);card("natal");on("back",dash)}
+function gift(){show(`<h2>Presentes secretos</h2><div id="cards"></div>${back}`);on("back",dash);
+["g1","g2"].forEach((k,i)=>{if(P[k])return card(k);const d=document.createElement("div");d.className="box";d.innerHTML=`<h2 style="font-size:1rem">Desafio ${i+1}</h2><p>${T[k].q}</p><input aria-label="Resposta" placeholder="Sua resposta"><button>Desbloquear</button><p class="err" aria-live="polite"></p>`;$("#cards").append(d);
+d.querySelector("button").onclick=()=>{if(norm(d.querySelector("input").value)===norm(T[k].nome)){save(k);beep();hearts();gift()}else d.querySelector(".err").textContent="Quase! Pense de novo."}})}
+// ===== CARTAS EM IMAGEM =====
+const img=svg=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+const lg=(id,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${c.map((v,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${v}"/>`).join("")}</linearGradient>`;
+const art=body=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><defs>${lg("m",["#ffd3ee","#f28dcb","#8e2f75"])}${lg("k",["#55556b","#1c1c28","#08080e"])}${lg("o",["#fff3c4","#f4d58b","#a87a2c"])}</defs><ellipse cx="200" cy="360" rx="150" ry="16" fill="#000" opacity=".35"/>${body}<g fill="#fff"><path d="M60 60l6 18 18 6-18 6-6 18-6-18-18-6 18-6Z"/><path d="M345 250l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/></g></svg>`;
+const ICON={
+g1:art(`<g transform="rotate(-38 200 200)"><path d="M370 176q40 2 34 34t-26 40" fill="none" stroke="url(#k)" stroke-width="9"/><path d="M40 150q0-22 30-22h190l105 20q18 4 18 20t-18 18l-105-6H60q-20-4-20-30Z" fill="url(#m)"/><path d="M40 250q0 22 30 22h190l105-20q18-4 18-20t-18-18l-105 6H60q-20 4-20 30Z" fill="url(#m)"/><rect x="55" y="180" width="185" height="11" rx="4" fill="url(#o)"/><rect x="55" y="209" width="185" height="11" rx="4" fill="url(#o)"/><rect x="255" y="140" width="62" height="120" rx="26" fill="url(#k)"/><rect x="276" y="158" width="20" height="30" rx="8" fill="#76d9ef"/><circle cx="286" cy="215" r="9" fill="url(#o)"/><path d="M75 140h170M75 262h170" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></g>`),
+g2:art(`<path d="M292 190q30 2 44 14l-18 152h-10l-12-120Z" fill="url(#o)"/><path d="M48 318q62-12 116-58 58-52 92-138 6-16 20-8 56 34 62 92-2 30-30 38-42 10-74 52-38 58-92 60H70q-42-4-22-38Z" fill="url(#m)"/><path d="M50 340q10 18 50 17h45q50-6 82-55 34-48 80-57 24-6 30-30 4 40-28 50-42 10-74 55-36 48-90 48H80q-28-2-30-28Z" fill="url(#o)"/><path d="M262 128q-6 62-62 122 66-28 110-62-6-40-48-60Z" fill="#5c1a4c"/><path d="M70 312q60-16 106-54 40-36 66-88" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".65"/><path d="M262 118q-40 26 8 62t66 20" fill="none" stroke="url(#o)" stroke-width="9" stroke-linecap="round"/><circle cx="292" cy="185" r="11" fill="#fff"/>`)};
+const F="'Cormorant Garamond',Georgia,serif",O="Orbitron,sans-serif";
+function lines(x,text,w){const out=[];for(const par of text.split("\n")){let l="";for(const p of par.split(" ")){const t=l?l+" "+p:p;if(x.measureText(t).width>w&&l){out.push(l);l=p}else l=t}out.push(l)}return out}
+function txt(x,t,px,py,font,color,max){x.font=font;x.fillStyle=color;x.fillText(t,px,py,max)}
+async function draw(k){
+try{await Promise.all(["800 40px Orbitron","500 30px 'Cormorant Garamond'","600 italic 30px 'Cormorant Garamond'"].map(f=>document.fonts.load(f)))}catch(e){}
+const fim=k==="fim",c=document.createElement("canvas"),x=c.getContext("2d"),W=fim?1080:720;
+let rows=[],H=1920;x.font="500 28px "+F;
+if(!fim){rows=lines(x,k==="natal"?T.natal[1]:T[k].msg,600);H=k==="natal"?690+rows.length*34+90:1040}
+c.width=W;c.height=H;x.textAlign="center";
+const g=x.createLinearGradient(0,0,W,H);["#76D9EF","#B77CFF","#F28DCB","#F4D58B"].forEach((v,i)=>g.addColorStop(i/3,v));
+const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#101426");bg.addColorStop(.5,"#3a2a5c");bg.addColorStop(1,"#101426");
+x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle=bg;x.fillRect(18,18,W-36,H-36);
+for(let i=0;i<70;i++){x.globalAlpha=.15+(i%5)*.09;txt(x,i%3?"✦":"♥",40+(i*263)%(W-80),50+(i*431)%(H-100),`${12+i%4*7}px serif`,i%2?"#F28DCB":"#76D9EF")}x.globalAlpha=1;
+const a=await img(toy(1)),b=await img(toy(0));
+if(fim){
+txt(x,"MISSION COMPLETE!",540,170,"800 70px "+O,"#F4D58B",960);
+txt(x,"Nosso primeiro Natal",540,270,"600 italic 64px "+F,"#fff");txt(x,"oficialmente juntos",540,338,"600 italic 64px "+F,"#fff");
+x.shadowColor="#F28DCB";x.shadowBlur=80;x.globalAlpha=.35;txt(x,"♥",540,1010,"900px serif","#F28DCB");x.globalAlpha=1;x.shadowBlur=0;
+x.drawImage(a,40,400,520,780);x.drawImage(b,520,400,520,780);txt(x,"♥",540,500,"120px serif","#F28DCB");
+const mini=[await img(art(`<rect x="50" y="100" width="300" height="200" rx="16" fill="url(#m)"/><path d="M50 110l150 120 150-120" fill="none" stroke="#fff" stroke-width="12"/>`)),await img(art(`<path d="M200 340C-20 200 60 20 200 130 340 20 420 200 200 340Z" fill="url(#m)"/>`)),await img(ICON.g1),await img(ICON.g2)];
+["Sua carta","Meu pedido",T.g1.nome,T.g2.nome].forEach((n,i)=>{const px=54+i*248;x.fillStyle="#101426";x.fillRect(px,1215,228,270);x.strokeStyle=g;x.lineWidth=5;x.strokeRect(px,1215,228,270);x.drawImage(mini[i],px+14,1222,200,200);txt(x,n,px+114,1460,"600 36px "+F,"#F4D58B",210)});
+txt(x,"Feliz Natal, meu amor.",540,1605,"600 italic 86px "+F,"#fff",980);txt(x,"Eu te amo!",540,1710,"600 italic 100px "+F,"#F28DCB");
+txt(x,"100% concluído ♥ 25.12.2026",540,1830,"36px "+O,"#76D9EF",960)
+}else{
+txt(x,k==="natal"?T.natal[0]:T[k].nome,360,90,"800 38px "+O,"#F4D58B",640);
+x.fillStyle="#1c1a38";x.fillRect(50,130,620,k==="natal"?480:620);x.strokeStyle=g;x.lineWidth=5;x.strokeRect(50,130,620,k==="natal"?480:620);
+if(k==="natal"){x.drawImage(a,80,145,300,450);x.drawImage(b,340,145,300,450);txt(x,"♥",360,215,"70px serif","#F28DCB")}
+else x.drawImage(await img(ICON[k]),90,165,540,540);
+x.font="500 28px "+F;const y0=k==="natal"?665:820;rows.forEach((r,i)=>{x.fillStyle="#fff";x.fillText(r,360,y0+i*34,620)});
+txt(x,"PROJECT: TRUTA ♥ ITEM LENDÁRIO",360,H-50,"20px "+O,"#76D9EF")}
+return c.toDataURL("image/png")}
+async function card(k){const i=document.createElement("img");i.className="card";i.alt="Carta colecionável. Segure para salvar.";const slot=document.createElement("div");slot.append(i);$("#cards").append(slot);i.src=await draw(k);slot.insertAdjacentHTML("beforeend",`<p>Segure o dedo na imagem para salvar</p>`)}
+function final(){show(`<div id="cards"></div><div class="box"><p>O melhor presente não estava escondido no sistema. Era a pessoa que estava do outro lado da tela.</p></div><button id="again">Celebrar de novo</button><button class="g" id="reset">Resetar a missão</button>${back}`);card("fim");hearts();beep();on("back",dash);on("again",()=>{hearts();beep()});on("reset",()=>{const b=$("#reset");if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Toque de novo para apagar o progresso";return}P={};try{localStorage.removeItem("truta")}catch(e){}terminal()})}
+// ===== TECLADO NA TELA =====
+new MutationObserver(()=>app.querySelectorAll("input:not([data-k])").forEach(i=>{i.dataset.k=1;const d=document.createElement("div");d.className="kb";
+[..."QWERTYUIOPASDFGHJKLZXCVBNM-","Espaço","Apagar"].forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;if(k.length>1)b.className="w";b.onclick=()=>{i.value=k==="Apagar"?i.value.slice(0,-1):i.value+(k==="Espaço"?" ":k)};d.append(b)});i.after(d)})).observe(app,{childList:true,subtree:true});
+P.in?dash():terminal();
+</script></body></html>
